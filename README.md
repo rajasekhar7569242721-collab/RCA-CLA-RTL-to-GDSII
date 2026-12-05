@@ -54,3 +54,34 @@ This is an open-source RTL-to-GDSII implementation and architecture comparison u
 
 ## Author
 B.Tech Electronics and Communication Engineering
+## Generic RTL Synthesis Results (Yosys)
+
+Both 32-bit adder architectures were synthesized using Yosys. The following results represent generic technology-independent logic cell counts.
+
+| Parameter | 32-bit RCA | 32-bit Grouped CLA |
+|---|---:|---:|
+| Total generic cells | 160 | 304 |
+| Number of wires | 133 | 278 |
+| Wire bits | 258 | 382 |
+| Memories | 0 | 0 |
+| Processes | 0 | 0 |
+| Yosys check problems | 0 | 0 |
+
+### Observations
+
+- The grouped CLA uses 304 generic logic cells, compared with 160 for the RCA.
+- The CLA has approximately 90% more generic cells than the RCA.
+- This demonstrates the trade-off between logic complexity and carry propagation speed.
+- Both designs passed the Yosys synthesis checks without reported problems.
+
+**Note:** These are generic Yosys synthesis statistics, not final SKY130HD standard-cell area measurements.
+
+### Synthesis Reports
+
+- `reports/synthesis/rca32_synthesis.txt`
+- `reports/synthesis/cla32_synthesis.txt`
+
+### Synthesized Verilog Netlists
+
+- `rca32_synth.v`
+- `cla32_synth.v`
